@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /poster.html
+
+Sitemap: https://rajiv1984-git.github.io/sitemap.xml
