@@ -918,6 +918,7 @@
   // ---------- Sending forms straight to the Techies inbox ----------
   // Uses FormSubmit (formsubmit.co, free). Messages are delivered to CONTACT_EMAIL.
   // The very first message sends a one-time "Activate" email to that inbox.
+  const FORMSUBMIT_ID = '6cdc85772284001cd26f4e244b09963c'; // FormSubmit alias for techiesteam1@gmail.com
   async function sendToInbox(form, subject, extra) {
     const btn = form.querySelector('button[type=submit]');
     const msg = form.querySelector('.form-msg');
@@ -933,7 +934,7 @@
     btn.disabled = true;
     msg.className = 'form-msg ok'; msg.textContent = t('msg.sending');
     try {
-      const r = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {
+      const r = await fetch('https://formsubmit.co/ajax/' + FORMSUBMIT_ID, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(data)
