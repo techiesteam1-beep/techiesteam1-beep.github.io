@@ -916,31 +916,31 @@
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // ---------- Sending forms straight to the Techies inbox ----------
-  // Uses FormSubmit (formsubmit.co, free). Messages are delivered to CONTACT_EMAIL.
-  // The very first message sends a one-time "Activate" email to that inbox.
-  const FORMSUBMIT_ID = '6cdc85772284001cd26f4e244b09963c'; // FormSubmit alias for techiesteam1@gmail.com
+  // Uses Web3Forms (free). Messages are delivered to techiesteam1@gmail.com.
+  // This access key is public by design: it can only send messages to that inbox.
+  const WEB3FORMS_KEY = "f8f679d7-8a0a-45eb-9d51-cb844018f8a0";
   async function sendToInbox(form, subject, extra) {
     const btn = form.querySelector('button[type=submit]');
     const msg = form.querySelector('.form-msg');
     const data = Object.fromEntries(new FormData(form));
     Object.assign(data, extra || {}, {
-      _subject: subject + ' — ' + (data.name || ''),
-      _template: 'table',
-      _captcha: 'false',
-      _replyto: data.email || '',
-      Language: document.documentElement.lang.toUpperCase(),
-      Page: location.href.split('#')[0]
+      access_key: WEB3FORMS_KEY,
+      subject: subject + ' — ' + (data.name || ''),
+      from_name: 'Techies Website',
+      replyto: data.email || '',
+      language: document.documentElement.lang.toUpperCase(),
+      page: location.href.split('#')[0]
     });
     btn.disabled = true;
     msg.className = 'form-msg ok'; msg.textContent = t('msg.sending');
     try {
-      const r = await fetch('https://formsubmit.co/ajax/' + FORMSUBMIT_ID, {
+      const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(data)
       });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      if (!r.ok || j.success !== true) throw new Error(j.message || r.status);
       msg.className = 'form-msg ok'; msg.textContent = t('msg.ok');
       form.reset();
       return true;
